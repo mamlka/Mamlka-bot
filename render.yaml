@@ -1,0 +1,31 @@
+# إعدادات Render: خطة مجانية، من غير كارت
+services:
+  - type: web
+    name: voice-bot
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app --workers 1 --threads 8 --timeout 120
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: TELEGRAM_TOKEN      # تحطه انت من صفحة Environment
+        sync: false
+      - key: GEMINI_API_KEY      # تحطه انت من صفحة Environment
+        sync: false
+      - key: BOT_NAME
+        value: نور
+      - key: WEBHOOK_SECRET
+        generateValue: true
+      - key: SEND_TEXT           # 1 = يبعت نص الرد كمان (مفيد أول يوم للتصحيح)
+        value: "0"
+      - key: OWNER_ID            # رقم شاتك من أمر /id (سيبه فاضي لو مش عايزه)
+        sync: false
+      - key: CF_ACCOUNT_ID       # اختياري: لتوليد صور بجودة أعلى (من غير كارت)
+        sync: false
+      - key: CF_API_TOKEN        # اختياري: توكن Cloudflare
+        sync: false
+      - key: VOICE_MALE
+        value: Puck
+      - key: VOICE_FEMALE
+        value: Kore
