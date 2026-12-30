@@ -272,7 +272,8 @@ def setup():
 def webhook():
     update = request.get_json(force=True, silent=True) or {}
     # نرجّع 200 فورًا ونسيب المعالجة في الخلفية (تليجرام بيستنى رد سريع)
-    threading.Thread(target=process, args=(update, os.environ.get("BOT_NAME", "نور")), daemon=True).start()
+    #threading.Thread(target=process, args=(update, os.environ.get("BOT_NAME", "نور")), daemon=True).start()
+    process(update, "نور")
     return "ok"
 
 
