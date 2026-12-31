@@ -19,7 +19,7 @@ CF_ACCOUNT_ID = os.environ.get("CF_ACCOUNT_ID", "").strip()    # اختياري:
 CF_API_TOKEN = os.environ.get("CF_API_TOKEN", "").strip()      # اختياري: توكن Cloudflare
 TG = "https://api.telegram.org/bot" + TOKEN
 
-client = genai.Client(api_key=GEMINI_API_KEY, http_options={"api_version": "v1beta"})
+client = genai.Client(api_key=GEMINI_API_KEY, http_options={"api_version": "v1beta, "timeout": 30000, "retry_options": {"attempts": 2}"})
 app = Flask(__name__)
 
 HISTORY = {}   # محادثة كل شات: آخر الرسايل عشان يفتكر
